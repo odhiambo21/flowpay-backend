@@ -19,6 +19,7 @@ async function createUserWallet(userId, userName) {
     },
     { headers }
   );
+  console.log('Intasend wallet response:', JSON.stringify(response.data));
   return response.data; // contains wallet_id
 }
 

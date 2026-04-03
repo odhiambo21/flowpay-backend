@@ -20,7 +20,18 @@ app.post('/wallet/create', async (req, res) => {
     if (!userId) return res.status(400).json({ error: 'userId required' });
 
     const wallet = await intasend.createUserWallet(userId, userName);
-    res.json({ success: true, wallet_id: wallet.wallet_id, wallet });
+    console.log('Full wallet object:', JSON.stringify(wallet));
+
+    const walletId = 
+      wallet.wallet_id  ??
+      wallet.id         ??
+      wallet.walletId   ??
+      wallet.wallet?.id ??
+      null; // handle different possible keys
+
+    console.log('Extracted wallet ID:', walletId);
+
+    res.json({ success: true, wallet_id: walletId, wallet });
   } catch (err) {
     console.error('Create wallet error:', err.response?.data ?? err.message);
     res.status(500).json({ success: false, message: err.response?.data?.detail ?? 'Failed to create wallet' });
