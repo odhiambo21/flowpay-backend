@@ -7,6 +7,15 @@ require('dotenv').config();
 const app = express();
 app.use(cors());
 app.use(express.json());
+// Temporary debug — remove before going public
+app.get('/debug/env', (req, res) => {
+  res.json({
+    hasSecretKey:  !!process.env.INTASEND_SECRET_KEY,
+    hasPublicKey:  !!process.env.INTASEND_PUBLIC_KEY,
+    baseUrl:       process.env.INTASEND_BASE_URL,
+    secretKeyStart: process.env.INTASEND_SECRET_KEY?.slice(0, 10) + '...',
+  });
+});
 
 // ─── Health check ─────────────────────────────────────────────────────────────
 app.get('/', (req, res) => {
