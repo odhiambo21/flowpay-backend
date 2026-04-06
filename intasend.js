@@ -2,7 +2,7 @@ const axios = require('axios');
 
 function getHeaders() {
   return {
-    'Authorization':         `Token ${process.env.INTASEND_SECRET_KEY}`,
+    'Authorization':         `Bearer ${process.env.INTASEND_SECRET_KEY}`,
     'X-IntaSend-Public-Key': process.env.INTASEND_PUBLIC_KEY,
     'Content-Type':          'application/json',
   };
