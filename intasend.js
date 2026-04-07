@@ -43,7 +43,7 @@ async function getWalletBalance(walletId) {
 
 // ─── STK Push directly into a user's wallet ──────────────────────────────────
 async function stkPushToWallet(walletId, phone, amount, firstName, lastName, email, apiRef) {
-  const cleanPhone = phone.startsWith('+') ? phone.slice(1) : phone;
+  const cleanPhone = phone.replace(/\D/g, '');
   const response = await axios.post(
     `${getBaseUrl()}/payment/mpesa-stk-push/`,
     {
@@ -77,7 +77,7 @@ async function checkStkStatus(invoiceId) {
 
 // ─── Send from user wallet to M-Pesa (B2C) ───────────────────────────────────
 async function sendFromWallet(walletId, recipientPhone, amountKES, recipientName, note) {
-  const cleanPhone = recipientPhone.startsWith('+') ? recipientPhone.slice(1) : recipientPhone;
+  const cleanPhone = recipientPhone.replace(/\D/g, '');
   const feeRate    = parseFloat(process.env.FEE_RATE || '0.015');
   const fee        = amountKES * feeRate;
 
